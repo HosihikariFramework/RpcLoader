@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           archive="artifacts/hosihikari-rpc-$VERSION.sei"
-          tar -tzf "$archive" | grep -q 'plugins/hosihikari-rpc/'
+          tar -tzf "$archive" | grep -F 'plugins/hosihikari-rpc/' >/dev/null
           test "$(tar -xOzf "$archive" sei.json | jq -r .name)" = hosihikari-rpc
           test "$(tar -xOzf "$archive" sei.json | jq -r .version)" = "$VERSION"
           test "$(tar -xOzf "$archive" sei.json | jq -r .schemaVersion)" = 3
