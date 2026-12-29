@@ -86,7 +86,7 @@ export default {
   treats a timeout as a fault.
 - **Deadlines**: waiting for the write gate, writing, and waiting for the response share one timeout.
   A timeout terminates the child to release blocked pipe writes; notifications and replies have a
-  five-second write timeout. Subscription changes follow their receive order. Synchronous-delivery
+  fifteen-second write timeout. Subscription changes follow their receive order. Synchronous-delivery
   reentry uses a dedicated bounded queue; while waiting for an ack, that thread keeps draining
   nested reentrant requests, with a bounded nesting depth. Subscription changes stay on the ordered
   queue.
@@ -152,7 +152,7 @@ implements `hosihikari.Plugin` (`onLoad` / `onEnable` / `onDisable` / `onUnload`
 `HookResult.allow()` / `HookResult.refuse(reason)`. `Context` provides `name()`, `dataDirectory()`,
 `packageDirectory()`, `config(key)`, `configObject()`, `logInfo/logWarn/logError`,
 `writeData(file, text)`, `publish(topic, json)`, `subscribe(topic, Consumer<String>[, sync])`,
-`scheduleOnce(millis, Runnable)` and `schedulePeriodic(millis, Runnable)`. Compile the Java plugin together
+`scheduleOnce(seconds, Runnable)` and `schedulePeriodic(seconds, Runnable)`. Compile the Java plugin together
 with the protocol definition:
 
 ```json

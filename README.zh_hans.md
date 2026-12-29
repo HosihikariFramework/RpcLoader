@@ -79,7 +79,7 @@ export default {
 - **插件→宿主**：`hosihikari/events/publish` / `subscribe` / `unsubscribe` / `log`。
 - **事件**：默认异步（宿主发通知，发布方不等）；订阅声明 `sync: true` 时宿主等 ack，超时即故障。
 - **超时**：等待写锁、写入与等待响应共用同一个截止时间；超时终止子进程以解除管道阻塞。
-  通知与回复的写入限时五秒，订阅变更按收到的顺序处理；同步投递的重入走独立的有界队列，
+  通知与回复的写入限时十五秒，订阅变更按收到的顺序处理；同步投递的重入走独立的有界队列，
   等待 ack 时继续泵送嵌套重入请求，嵌套深度有上限；订阅变更仍留在有序队列上。
 - **日志**：stdout 只走协议；stderr 是文本日志；结构化级别走 `hosihikari/log`。
 - **卸载**：`unload` 请求 → 关 stdin → 等 5 秒 → 杀进程树；验证器看进程是否退出。Dispose 不再派发
@@ -136,7 +136,7 @@ JVM 协议定义在 `protocol/java/hosihikari`，Java 与 Kotlin 插件共用同
 `HookResult.allow()` / `HookResult.refuse(reason)`；`Context` 提供 `name()`、`dataDirectory()`、
 `packageDirectory()`、`config(key)`、`configObject()`、`logInfo/logWarn/logError`、
 `writeData(file, text)`、`publish(topic, json)`、`subscribe(topic, Consumer<String>[, sync])`、
-`scheduleOnce(millis, Runnable)`、`schedulePeriodic(millis, Runnable)`。Java 插件与协议定义一起编译：
+`scheduleOnce(seconds, Runnable)`、`schedulePeriodic(seconds, Runnable)`。Java 插件与协议定义一起编译：
 
 ```json
 "command": "[\"java\", \"-cp\", \"./classes\", \"hosihikari.Binding\", \"hello.HelloPlugin\"]"
