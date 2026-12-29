@@ -26,7 +26,8 @@ the CLI replaces the child `PATH`.
 ## Invariants
 
 - The package is a plugin package named `hosihikari-rpc`; it registers itself during `OnLoad`.
-- Protocol definitions under `protocol/` are copied into `RpcPluginTemplate`; keep both copies identical.
+- Protocol definitions copied into `RpcPluginTemplate` (`protocol/node`, `protocol/python`,
+  `protocol/java/hosihikari`) must match their template copies byte for byte.
 - Queues are bounded; Node and QuickJS host requests time out after 30 seconds; notifications keep
   wire order.
 - Child processes receive an argument list, never a shell string. Unload exits the child.
